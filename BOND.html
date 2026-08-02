@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forever US Bond</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* Background pattern */
+      background-color: #ffe4ec;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #ff9aa2,
+        #ff9aa2 20px,
+        #fad0c4 20px,
+        #fad0c4 40px
+      );
+    }
+
+    .slideshow {
+      position: relative;
+      width: 90%;
+      max-width: 1080px;
+      height: 1440px;
+      overflow: hidden;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      background: #fff;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 25px;
+    }
+
+    .message {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      color: #d81b60;
+      padding: 20px 30px;
+      border-radius: 15px;
+      font-size: 1.6em;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+    }
+    .btn {
+      background: rgba(216, 27, 96, 0.8);
+      color: #fff;
+      border: none;
+      padding: 15px 25px;
+      font-size: 1.4em;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(216, 27, 96, 1);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+    <!-- First three slides with your new uploaded images -->
+    <div class="slide active">
+      <img src="C:\Users\com\OneDrive\Desktop\fahh\1.jpg">
+      <div class="message">I know u r not my gf but u are way more than just a friend to me. Just wanted to send some appreciation your way. Our connection is so special to me more than u know. 💕</div>
+    </div>
+    <div class="slide">
+      <img src="C:\Users\com\OneDrive\Desktop\fahh\2.jpg">
+      <div class="message">Find me when your family hurts u, when their words cut deeper than they realize. Run to me when your friends let u down. Run to me when the world feels too heavy to carry alone.
+      When your heart feels like it's breaking, When u r tired. 🌸</div>
+    </div>
+    <div class="slide">
+      <img src="C:\Users\com\OneDrive\Desktop\fahh\3.jpg">
+      <div class="message">Your texts may be shorter lately, the replies a bit delayed, and the distance a little wider, but my promise to u remains exactly the same. Even when it feels like I'm not your first priority, I am still right here waiting for u. I will always be by your side, just like I promised. 💖</div>
+    </div>
+
+    <!-- Extra slide if you want -->
+    <div class="slide">
+      <img src="C:\Users\com\OneDrive\Desktop\fahh\dsa.jpg">
+      <div class="message">I will give u all the space u need, but the second u reach out, I'll be right here. I want to keep our connection alive for a lifetime, no matter where life leads u or who u end up marrying. I just want to forever be your soft place to fall. ❤️</div>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div class="controls">
+      <button class="btn" onclick="prevSlide()">⟨ Prev</button>
+      <button class="btn" onclick="nextSlide()">Next ⟩</button>
+    </div>
+  </div>
+
+  <script>
+    let slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === i);
+      });
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+  </script>
+</body>
+</html>
